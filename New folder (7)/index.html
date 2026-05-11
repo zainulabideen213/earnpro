@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EARN PRO - Earn Daily Rewards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Popunder Script provided by user -->
+    <script src="https://pl29419621.profitablecpmratenetwork.com/b8/e6/73/b8e673fdcd46534a3dc25f800ea666a5.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --binance-yellow: #FCD535;
+            --main-bg: #ffffff;
+            --text-dark: #1e2329;
+            --text-gray: #707a8a;
+            --border-color: #eaecef;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--main-bg);
+            color: var(--text-dark);
+        }
+
+        .btn-primary {
+            background-color: var(--binance-yellow);
+            color: #000;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #f0c32d;
+            transform: translateY(-1px);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 10px;
+        }
+
+        #notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: none;
+        }
+
+        input, select, textarea {
+            background-color: #f5f5f5 !important;
+            color: var(--text-dark) !important;
+            border: 1px solid var(--border-color) !important;
+        }
+        
+        input:focus {
+            border-color: var(--binance-yellow) !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Notification Toast -->
+    <div id="notification" class="bg-green-500 text-white px-6 py-3 rounded-lg shadow-xl font-bold"></div>
+
+    <!-- Navigation -->
+    <nav id="top-nav" class="hidden border-b border-gray-200 p-4 flex justify-between items-center bg-white sticky top-0 z-50 shadow-sm">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-yellow-400 rounded-sm flex items-center justify-center font-black text-black">EP</div>
+            <span class="text-xl font-bold tracking-tight text-black">EARN<span class="text-yellow-500">PRO</span></span>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="text-sm text-gray-600">Balance: <span id="nav-balance" class="text-yellow-600 font-bold">$0.00</span></span>
+            <button onclick="logout()" class="text-sm text-red-600 font-medium hover:text-red-500">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Registration Screen -->
+    <div id="auth-screen" class="container mx-auto px-4 py-12 max-w-md">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center gap-2 mb-6">
+                 <div class="w-10 h-10 bg-yellow-400 rounded-sm flex items-center justify-center font-black text-black text-xl shadow-sm">EP</div>
+                 <span class="text-3xl font-bold tracking-tight text-black">EARN<span class="text-yellow-500">PRO</span></span>
+            </div>
+            <h1 class="text-2xl font-bold mb-2 text-black">Create Account</h1>
+            <p class="text-gray-500">Join now and get $2.00 Welcome Bonus!</p>
+        </div>
+
+        <form id="registration-form" class="card p-6 space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs text-gray-500 font-semibold mb-1">First Name</label>
+                    <input type="text" id="fname" required class="w-full rounded p-2 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500 font-semibold mb-1">Last Name</label>
+                    <input type="text" id="lname" required class="w-full rounded p-2 outline-none">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs text-gray-500 font-semibold mb-1">Email Address</label>
+                <input type="email" id="email" required class="w-full rounded p-2 outline-none">
+            </div>
+
+            <div>
+                <label class="block text-xs text-gray-500 font-semibold mb-1">Phone Number</label>
+                <input type="tel" id="phone" required class="w-full rounded p-2 outline-none">
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs text-gray-500 font-semibold mb-1">Country</label>
+                    <select id="country" class="w-full rounded p-2 outline-none">
+                        <option value="Pakistan">Pakistan</option>
+                        <option value="India">India</option>
+                        <option value="UAE">UAE</option>
+                        <option value="USA">USA</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-500 font-semibold mb-1">DOB</label>
+                    <input type="date" id="dob" required class="w-full rounded p-2 outline-none">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs text-gray-500 font-semibold mb-1">Full Address</label>
+                <textarea id="address" required class="w-full rounded p-2 outline-none h-20"></textarea>
+            </div>
+
+            <button type="submit" class="w-full btn-primary py-3 rounded font-bold text-lg mt-4 shadow-md">Register & Get $2.00</button>
+        </form>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard-screen" class="hidden container mx-auto px-4 py-8 max-w-4xl">
+        
+        <!-- Welcome Card -->
+        <div class="card p-6 mb-8 bg-gradient-to-r from-yellow-50 to-white border-yellow-100">
+            <h2 class="text-2xl font-bold mb-1 text-black">Welcome back, <span id="user-name-display" class="text-yellow-600">User</span>!</h2>
+            <p class="text-gray-500 text-sm">Your account status: <span class="text-green-600 font-semibold">Verified</span></p>
+            
+            <div class="mt-6 flex flex-col md:flex-row gap-6">
+                <div class="flex-1">
+                    <p class="text-xs text-gray-500 uppercase tracking-widest mb-1 font-bold">Total Assets</p>
+                    <h3 id="main-balance" class="text-4xl font-bold text-black">$0.00</h3>
+                </div>
+                <div class="flex gap-2 items-end">
+                    <button class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded text-sm font-semibold border border-gray-200">Withdraw</button>
+                    <button class="bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded text-sm font-semibold border border-gray-200">History</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Referral Section -->
+        <div class="card p-6 mb-8 border-l-4 border-l-yellow-400">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center text-yellow-600">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-black">Referral Program</h3>
+                    <p class="text-sm text-gray-500 font-medium">Earn <span class="text-green-600">$1.00</span> for every invited friend!</p>
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 p-4 rounded-lg flex flex-col md:flex-row items-center gap-4">
+                <div class="flex-1 w-full">
+                    <p class="text-xs text-gray-400 font-bold uppercase mb-1">Your Referral Link</p>
+                    <div class="flex">
+                        <input type="text" id="referral-link" readonly value="https://earnpro.com/join?ref=USER123" class="w-full bg-white border border-gray-200 rounded-l p-2 text-sm font-mono outline-none">
+                        <button onclick="copyReferral()" class="bg-black text-white px-4 rounded-r text-sm font-bold hover:bg-gray-800">Copy</button>
+                    </div>
+                </div>
+                <div class="w-full md:w-auto">
+                    <p class="text-xs text-gray-400 font-bold uppercase mb-1">Invite Friend (Demo)</p>
+                    <button onclick="simulateReferral()" class="w-full md:w-auto btn-primary px-6 py-2 rounded text-sm shadow-sm">Simulate 1 Referral</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Earn Section -->
+        <h3 class="text-xl font-bold mb-4 text-black">Daily Tasks</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            
+            <!-- Task: Daily Reward -->
+            <div class="card p-5 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center text-blue-600 text-xl">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-black">Daily Check-in</h4>
+                        <p class="text-xs text-gray-500">Get $0.50 every 24 hours</p>
+                    </div>
+                </div>
+                <button id="daily-checkin-btn" onclick="claimDailyReward()" class="btn-primary px-4 py-2 rounded text-sm shadow-sm">Claim Now</button>
+            </div>
+
+            <!-- Task: Watch Ads -->
+            <div class="card p-5 flex items-center justify-between">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center text-purple-600 text-xl">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-black">Watch Ads</h4>
+                        <p class="text-xs text-gray-500">Earn $0.05 per advertisement</p>
+                    </div>
+                </div>
+                <button onclick="watchAd()" class="btn-primary px-4 py-2 rounded text-sm shadow-sm">Watch Now</button>
+            </div>
+        </div>
+
+        <!-- Ads Section -->
+        <div class="mt-12 text-center">
+            <p class="text-xs text-gray-400 mb-4 uppercase tracking-tighter font-bold">Promoted Content</p>
+            
+            <!-- User's Native Banner Container -->
+            <div class="flex justify-center bg-gray-50 rounded-xl p-4 overflow-hidden border border-gray-200">
+                <div id="container-cb32e50f68303bf07a2ebe496d5e9aaf">
+                    <!-- Native banner script -->
+                    <script async="async" data-cfasync="false" src="https://pl29419623.profitablecpmratenetwork.com/cb32e50f68303bf07a2ebe496d5e9aaf/invoke.js"></script>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer (Only on Dashboard) -->
+    <footer id="footer" class="hidden mt-20 border-t border-gray-100 p-8 text-center text-gray-400 text-sm">
+        <p>&copy; 2024 EARN PRO. All Rights Reserved.</p>
+        <p class="mt-2">Trusted by 2M+ users worldwide.</p>
+    </footer>
+
+    <script>
+        // State Management
+        let userState = {
+            loggedIn: false,
+            balance: 0,
+            lastCheckIn: null,
+            name: "",
+            refCode: ""
+        };
+
+        const SMART_LINK = "https://www.profitablecpmratenetwork.com/hksv45z5c?key=585008e2725a8ca3014e02cc8a5b599e";
+
+        // Initialize from LocalStorage
+        window.onload = function() {
+            const savedState = localStorage.getItem('user_data');
+            if(savedState) {
+                userState = JSON.parse(savedState);
+                if(userState.loggedIn) {
+                    showDashboard();
+                }
+            }
+        };
+
+        // UI Handlers
+        function showDashboard() {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('dashboard-screen').classList.remove('hidden');
+            document.getElementById('top-nav').classList.remove('hidden');
+            document.getElementById('footer').classList.remove('hidden');
+            
+            if(!userState.refCode) {
+                userState.refCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+            }
+            
+            document.getElementById('referral-link').value = `https://earnpro.com/join?ref=${userState.refCode}`;
+            document.getElementById('user-name-display').innerText = userState.name;
+            
+            updateBalanceUI();
+            checkDailyStatus();
+        }
+
+        function updateBalanceUI() {
+            const formatted = `$${userState.balance.toFixed(2)}`;
+            document.getElementById('nav-balance').innerText = formatted;
+            document.getElementById('main-balance').innerText = formatted;
+            saveState();
+        }
+
+        function saveState() {
+            localStorage.setItem('user_data', JSON.stringify(userState));
+        }
+
+        function showNotification(msg, color = 'bg-yellow-400') {
+            const el = document.getElementById('notification');
+            el.innerText = msg;
+            el.className = `${color} text-black px-6 py-3 rounded-lg shadow-xl font-bold block`;
+            el.style.display = 'block';
+            setTimeout(() => { el.style.display = 'none'; }, 3000);
+        }
+
+        // Auth Logic
+        document.getElementById('registration-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fname = document.getElementById('fname').value;
+            const email = document.getElementById('email').value;
+
+            userState = {
+                loggedIn: true,
+                balance: 2.00, // $2 registration bonus
+                lastCheckIn: null,
+                name: fname,
+                email: email,
+                refCode: Math.random().toString(36).substring(2, 8).toUpperCase()
+            };
+
+            showNotification("Welcome! $2.00 Bonus Added!");
+            showDashboard();
+        });
+
+        function logout() {
+            userState.loggedIn = false;
+            saveState();
+            location.reload();
+        }
+
+        // Referral Logic
+        function copyReferral() {
+            const copyText = document.getElementById("referral-link");
+            copyText.select();
+            copyText.setSelectionRange(0, 99999); 
+            document.execCommand("copy");
+            showNotification("Link Copied!", 'bg-blue-500 text-white');
+        }
+
+        function simulateReferral() {
+            userState.balance += 1.00; // $1.00 per referral
+            updateBalanceUI();
+            showNotification("Success! You earned $1.00 from a referral!", 'bg-green-500 text-white');
+        }
+
+        // Reward Logic
+        function claimDailyReward() {
+            const now = new Date().getTime();
+            const oneDay = 24 * 60 * 60 * 1000;
+
+            if (userState.lastCheckIn && (now - userState.lastCheckIn < oneDay)) {
+                const timeLeft = Math.ceil((oneDay - (now - userState.lastCheckIn)) / (1000 * 60 * 60));
+                showNotification(`Come back in ${timeLeft} hours!`, 'bg-red-500 text-white');
+                return;
+            }
+
+            userState.balance += 0.50; // $0.50 daily check-in
+            userState.lastCheckIn = now;
+            updateBalanceUI();
+            showNotification("+$0.50 Daily Reward Claimed!", 'bg-green-500 text-white');
+            checkDailyStatus();
+        }
+
+        function watchAd() {
+            window.open(SMART_LINK, '_blank');
+            setTimeout(() => {
+                userState.balance += 0.05; // 5 cents per ad
+                updateBalanceUI();
+                showNotification("+$0.05 Ad Reward Added!", 'bg-blue-500 text-white');
+            }, 2000);
+        }
+
+        function checkDailyStatus() {
+            const btn = document.getElementById('daily-checkin-btn');
+            const now = new Date().getTime();
+            const oneDay = 24 * 60 * 60 * 1000;
+
+            if (userState.lastCheckIn && (now - userState.lastCheckIn < oneDay)) {
+                btn.innerText = "Claimed";
+                btn.disabled = true;
+                btn.classList.replace('btn-primary', 'bg-gray-300');
+                btn.classList.add('cursor-not-allowed', 'text-gray-600');
+            } else {
+                btn.innerText = "Claim Now";
+                btn.disabled = false;
+                btn.classList.remove('bg-gray-300', 'cursor-not-allowed', 'text-gray-600');
+                btn.classList.add('btn-primary');
+            }
+        }
+    </script>
+</body>
+</html>
